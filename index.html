@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Convert meeting times between timezones and add to Google Calendar">
+    <title>Timezone Converter - Meeting Scheduler</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/luxon@3.4.4/build/global/luxon.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌍 Timezone Converter</h1>
+            <p class="subtitle">Convert meeting times and add to Google Calendar</p>
+        </header>
+
+        <main>
+            <form id="converterForm" class="converter-form">
+                <div class="form-group">
+                    <label for="eventName">
+                        <span class="label-text">Event Name</span>
+                        <span class="required">*</span>
+                    </label>
+                    <input 
+                        type="text" 
+                        id="eventName" 
+                        name="eventName"
+                        placeholder="e.g., Team Meeting"
+                        required
+                        autocomplete="off"
+                    >
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="eventDate">
+                            <span class="label-text">Date</span>
+                            <span class="required">*</span>
+                        </label>
+                        <input 
+                            type="date" 
+                            id="eventDate" 
+                            name="eventDate"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eventTime">
+                            <span class="label-text">Time</span>
+                            <span class="required">*</span>
+                        </label>
+                        <input 
+                            type="time" 
+                            id="eventTime" 
+                            name="eventTime"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="sourceTimezone">
+                            <span class="label-text">Meeting Timezone</span>
+                            <span class="required">*</span>
+                        </label>
+                        <select id="sourceTimezone" name="sourceTimezone" required>
+                            <option value="">Select timezone...</option>
+                            <option value="Europe/London">BST/GMT (British)</option>
+                            <option value="America/New_York">EST (Eastern US)</option>
+                            <option value="America/Chicago">CST (Central US)</option>
+                            <option value="America/Los_Angeles">PST (Pacific US)</option>
+                            <option value="Asia/Kolkata">IST (India)</option>
+                            <option value="Asia/Tokyo">JST (Japan)</option>
+                            <option value="Australia/Sydney">AEST (Australia)</option>
+                            <option value="Europe/Paris">CET (Central Europe)</option>
+                            <option value="Asia/Dubai">GST (Gulf/Dubai)</option>
+                            <option value="Asia/Singapore">SGT (Singapore)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="myTimezone">
+                            <span class="label-text">My Timezone</span>
+                            <span class="required">*</span>
+                        </label>
+                        <select id="myTimezone" name="myTimezone" required>
+                            <option value="">Select timezone...</option>
+                            <option value="Europe/London">BST/GMT (British)</option>
+                            <option value="America/New_York">EST (Eastern US)</option>
+                            <option value="America/Chicago">CST (Central US)</option>
+                            <option value="America/Los_Angeles">PST (Pacific US)</option>
+                            <option value="Asia/Kolkata" selected>IST (India)</option>
+                            <option value="Asia/Tokyo">JST (Japan)</option>
+                            <option value="Australia/Sydney">AEST (Australia)</option>
+                            <option value="Europe/Paris">CET (Central Europe)</option>
+                            <option value="Asia/Dubai">GST (Gulf/Dubai)</option>
+                            <option value="Asia/Singapore">SGT (Singapore)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="error-message" id="errorMessage"></div>
+            </form>
+
+            <div class="conversion-result" id="conversionResult">
+                <div class="result-card">
+                    <div class="result-section">
+                        <h3>Meeting Time</h3>
+                        <div class="time-display" id="sourceTimeDisplay">
+                            <span class="time-value">--</span>
+                            <span class="timezone-badge" id="sourceTimezoneBadge">---</span>
+                        </div>
+                    </div>
+
+                    <div class="conversion-arrow">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </div>
+
+                    <div class="result-section">
+                        <h3>Your Time</h3>
+                        <div class="time-display highlight" id="myTimeDisplay">
+                            <span class="time-value">--</span>
+                            <span class="timezone-badge" id="myTimezoneBadge">IST</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="time-difference" id="timeDifference"></div>
+
+                <button type="button" class="btn btn-primary" id="addToCalendarBtn" disabled>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    Add to Google Calendar
+                </button>
+            </div>
+        </main>
+
+        <footer>
+            <p>Made with ❤️ for seamless timezone management</p>
+            <p class="footer-note">Automatically handles daylight saving time</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
